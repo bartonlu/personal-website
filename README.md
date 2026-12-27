@@ -1,36 +1,42 @@
-This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# personal-website
 
-## Getting Started
+Barton Lu's personal site. Currently an animated "under construction" page
+while the full site is being rebuilt.
 
-First, run the development server:
+Built with [Vite](https://vite.dev), React, TypeScript, Tailwind CSS, and
+[React Three Fiber](https://r3f.docs.pmnd.rs) (three.js).
+
+## Running it
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev        # http://localhost:5173
+npm run build      # type-check + production build into dist/
+npm run preview    # serve the production build locally
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Layout
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```
+src/
+  main.tsx, App.tsx, index.css     app entry, global styles (incl. grid paper)
+  pages/UnderConstruction.tsx      the page: heading + the 3D scene
+  scenes/construction/
+    ConstructionScene.tsx          canvas, camera, lights, and what's in the scene
+    animation/                     pure functions: no React, no rendering
+      timeline.ts                  when each phase of the 12s loop happens
+      layout.ts                    where the blocks, pile and tower are
+      characterPose.ts             the character's pose at time t
+      blockPose.ts                 each block's position at time t
+      easing.ts                    easing helpers
+    character/                     the little builder (body, head, hat, arm, "!"/"?")
+    props/                         blocks, barricade, sign, cones
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/basic-features/font-optimization) to automatically optimize and load Inter, a custom Google Font.
+Every animated piece reads the loop time from the R3F clock and asks
+`characterPose(t)` or `blockPose(k, t)` where it should be, so timing changes
+only happen in `animation/`.
 
-## Learn More
+## Deploying
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js/) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/deployment) for more details.
+Vercel detects Vite automatically (build `npm run build`, output `dist`).
